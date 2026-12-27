@@ -12,11 +12,32 @@ pdfReader/   # if your venv is named like this locally
 .vscode/
 .idea/
 
+# Node.js
+node_modules/
+client/dist/
+server/coverage/
+
+# Environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
 # Data / runtime files
 uploads/
 *.db
 database.db
 *.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ML artifacts
+ml-service/models/*
+!ml-service/models/.gitkeep
 
 # OS files
 .DS_Store
