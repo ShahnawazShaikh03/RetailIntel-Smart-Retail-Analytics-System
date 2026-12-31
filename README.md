@@ -11,6 +11,7 @@ After each successful sales import, the dashboard refreshes its MongoDB analytic
 - **Database:** MongoDB collections for users, products, sales, and import reports.
 - **Forecasting:** A separate FastAPI service uses Pandas, NumPy, and scikit-learn to estimate daily sales and report evaluation metrics.
 - **API reference:** See [docs/API.md](./docs/API.md) for routes and data contracts.
+- **Production deployment:** See [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) for Vercel, Render, Atlas, cookie, CORS, and environment-variable configuration.
 
 ## Requirements
 

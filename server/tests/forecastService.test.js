@@ -41,3 +41,24 @@ test("preserves actionable validation errors from the ML service", async () => {
     (error) => error.status === 422 && error.message === "At least two distinct dates are required"
   );
 });
+
+test("posts the forecast contract to the configured ML service base URL", async () => {
+  const previousUrl = process.env.ML_SERVICE_URL;
+  process.env.ML_SERVICE_URL = "https://forecast.example.test/";
+
+  try {
+    const history = [{ date: "2025-01-01", sales: 42 }];
+    const result = await requestForecast(history, async (url, options) => {
+      assert.equal(url, "https://forecast.example.test/forecast");
+      assert.equal(options.method, "POST");
+      assert.equal(options.headers["content-type"], "application/json");
+      assert.deepEqual(JSON.parse(options.body), { history, horizon: 30 });
+      return { ok: true, json: async () => ({ forecast: [] }) };
+    });
+
+    assert.deepEqual(result, { forecast: [] });
+  } finally {
+    if (previousUrl === undefined) delete process.env.ML_SERVICE_URL;
+    else process.env.ML_SERVICE_URL = previousUrl;
+  }
+});

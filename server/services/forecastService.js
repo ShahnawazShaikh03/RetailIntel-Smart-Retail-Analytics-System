@@ -3,10 +3,11 @@ import { AppError } from "../utils/AppError.js";
 export const forecastUnavailableMessage = "Forecasting service currently unavailable";
 
 export async function requestForecast(history, fetchImplementation = fetch) {
+  const mlServiceUrl = (process.env.ML_SERVICE_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
   let response;
   try {
     response = await fetchImplementation(
-      `${process.env.ML_SERVICE_URL || "http://127.0.0.1:8000"}/forecast`,
+      `${mlServiceUrl}/forecast`,
       {
         method: "POST",
         headers: { "content-type": "application/json" },

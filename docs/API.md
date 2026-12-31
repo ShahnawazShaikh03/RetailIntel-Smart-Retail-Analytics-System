@@ -1,6 +1,6 @@
 # REST API
 
-Base URL: `http://localhost:5000/api`. JSON responses use standard HTTP status codes. Authentication uses the HTTP-only `retailintel_token` cookie; send requests with credentials enabled. Business routes require a valid session and always filter records by the authenticated account.
+Base URL: `http://localhost:5000/api` in local development and `/api` in production through the Vercel rewrite. JSON responses use standard HTTP status codes. Authentication uses the HTTP-only `retailintel_token` cookie; send requests with credentials enabled. Business routes require a valid session and always filter records by the authenticated account.
 
 ## Authentication
 
