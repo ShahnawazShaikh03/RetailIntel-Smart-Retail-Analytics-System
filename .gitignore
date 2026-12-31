@@ -20,6 +20,7 @@ server/coverage/
 # Environment files
 .env
 .env.*
+server/.env
 !.env.example
 !.env.*.example
 
@@ -33,6 +34,7 @@ database.db
 __pycache__/
 *.py[cod]
 .venv/
+.venv-1/
 venv/
 
 # ML artifacts

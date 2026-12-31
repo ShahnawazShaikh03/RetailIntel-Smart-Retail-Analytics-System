@@ -16,6 +16,7 @@ const app = express();
 const port = Number(process.env.PORT) || 5000;
 
 app.disable("x-powered-by");
+app.set("trust proxy", 1);
 app.use(helmet());
 app.use(cors({
   origin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
